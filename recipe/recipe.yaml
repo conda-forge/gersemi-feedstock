@@ -13,6 +13,11 @@ source:
 
 build:
   number: 0
+  python:
+    entry_points:
+      # Replace pip's Windows launcher with a relocatable conda launcher.
+      - if: win
+        then: gersemi = gersemi.__main__:main
   script:
     - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
     - cd gersemi/rust-backend
